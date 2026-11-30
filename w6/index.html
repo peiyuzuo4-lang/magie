@@ -1,529 +1,513 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vibe Coding - 作品集入口網站</title>
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-dark: #0a0c10;
-            --card-bg: rgba(22, 27, 34, 0.75);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --neon-cyan: #00f3ff;
-            --neon-purple: #9d4edd;
-            --neon-pink: #ff007f;
-            --locked-bg: rgba(30, 35, 45, 0.4);
-            --locked-text: #525866;
-            --text-main: #f0f6fc;
-            --text-sub: #8b949e;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ 夢幻拍照二選一投票器 ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome 圖示 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            overflow-x: hidden;
-            padding: 40px 20px;
-        }
-
-        /* Animated ambient background lights */
-        .bg-glow-1 {
-            position: fixed;
-            top: 10%;
-            left: 15%;
-            width: 350px;
-            height: 350px;
-            background: radial-gradient(circle, rgba(0, 243, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
-            border-radius: 50%;
-            z-index: -1;
-            filter: blur(50px);
-            animation: pulseGlow 8s infinite alternate ease-in-out;
-        }
-
-        .bg-glow-2 {
-            position: fixed;
-            bottom: 10%;
-            right: 15%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(157, 78, 221, 0.15) 0%, rgba(0,0,0,0) 70%);
-            border-radius: 50%;
-            z-index: -1;
-            filter: blur(60px);
-            animation: pulseGlow 10s infinite alternate-reverse ease-in-out;
-        }
-
-        /* Subtle grid overlay */
-        .bg-grid {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        @keyframes pulseGlow {
-            0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
-            100% { transform: scale(1.2) translate(30px, -20px); opacity: 0.9; }
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1000px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            z-index: 1;
-        }
-
-        /* Profile Header Section */
-        .profile-section {
-            text-align: center;
-            margin-bottom: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .avatar-wrapper {
-            position: relative;
-            width: 130px;
-            height: 130px;
-            margin-bottom: 20px;
-            border-radius: 50%;
-            padding: 5px;
-            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-        }
-
-        .avatar-wrapper:hover {
-            transform: scale(1.08) rotate(3deg);
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.7), 0 0 50px rgba(157, 78, 221, 0.5);
-        }
-
-        .avatar-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background-color: #111;
-            border: 3px solid var(--bg-dark);
-            display: block;
-        }
-
-        .badge-tag {
-            background: linear-gradient(90deg, rgba(0, 243, 255, 0.2), rgba(157, 78, 221, 0.2));
-            border: 1px solid rgba(0, 243, 255, 0.4);
-            color: var(--neon-cyan);
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 4px 14px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
-        }
-
-        .profile-name {
-            font-size: 2.2rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            background: linear-gradient(135deg, #ffffff 30%, var(--neon-cyan) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 6px;
-        }
-
-        .profile-subtitle {
-            color: var(--text-sub);
-            font-size: 0.95rem;
-            font-weight: 400;
-        }
-
-        .level-progress {
-            width: 100%;
-            margin-bottom: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            padding: 12px 20px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
-        }
-
-        .progress-text {
-            font-size: 0.9rem;
-            color: var(--text-sub);
-        }
-
-        .progress-text strong {
-            color: var(--neon-cyan);
-        }
-
-        /* Grid Layout */
-        .quest-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            width: 100%;
-        }
-
-        /* RWD Breakpoints */
-        @media (max-width: 900px) {
-            .quest-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 500px) {
-            .quest-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Card Base Style */
-        .quest-card {
-            position: relative;
-            height: 85px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            padding: 0 18px;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-        }
-
-        /* Unlocked Buttons (Active) */
-        .quest-card.unlocked {
-            border-color: rgba(0, 243, 255, 0.3);
-            cursor: pointer;
-        }
-
-        .quest-card.unlocked::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 255, 255, 0.1),
-                transparent
-            );
-            transition: left 0.6s ease;
-        }
-
-        .quest-card.unlocked:hover {
-            transform: translateY(-5px);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 10px 25px -5px rgba(0, 243, 255, 0.3),
-                        0 0 15px rgba(0, 243, 255, 0.2);
-            background: rgba(22, 35, 48, 0.85);
-        }
-
-        .quest-card.unlocked:hover::before {
-            left: 100%;
-        }
-
-        .quest-card.unlocked .badge-num {
-            background: rgba(0, 243, 255, 0.15);
-            color: var(--neon-cyan);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-        }
-
-        .quest-card.unlocked .quest-title {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .quest-card.unlocked:hover .quest-title {
-            color: #ffffff;
-            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
-        }
-
-        .quest-card.unlocked .action-icon {
-            color: var(--neon-cyan);
-            transform: translateX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .quest-card.unlocked:hover .action-icon {
-            transform: translateX(4px);
-        }
-
-        /* Locked Buttons */
-        .quest-card.locked {
-            background: var(--locked-bg);
-            border-color: rgba(255, 255, 255, 0.04);
-            cursor: not-allowed;
-            opacity: 0.65;
-        }
-
-        .quest-card.locked .badge-num {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--locked-text);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .quest-card.locked .quest-title {
-            color: var(--locked-text);
-            font-weight: 400;
-        }
-
-        .quest-card.locked:hover {
-            opacity: 0.8;
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        /* Card Elements Inner Layout */
-        .badge-num {
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-right: 14px;
-            flex-shrink: 0;
-        }
-
-        .quest-info {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .quest-title {
-            font-size: 0.95rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            transition: color 0.3s ease;
-        }
-
-        .action-icon {
-            font-size: 1.1rem;
-            margin-left: 10px;
-            flex-shrink: 0;
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 50px;
-            color: var(--text-sub);
-            font-size: 0.85rem;
-            text-align: center;
-        }
-    </style>
+  <style>
+    body {
+      font-family: 'Quicksand', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #ffd1ff 0%, #fae100 0%, #e0c3fc 0%, #8ec5fc 100%);
+      min-height: 100vh;
+      margin: 0;
+    }
+    /* 夢幻玻璃擬態 (Glassmorphism) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 20px 40px rgba(225, 186, 255, 0.35);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #c084fc;
+      outline: none;
+      box-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+    }
+    /* 漸層按鈕與霓虹光澤 */
+    .btn-dreamy {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+      transition: all 0.3s ease;
+    }
+    .btn-dreamy:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(236, 72, 153, 0.5);
+    }
+    /* 拍照/圖片上傳區域 */
+    .photo-upload-zone {
+      aspect-ratio: 1 / 1;
+      border: 2px dashed rgba(168, 85, 247, 0.4);
+      background: rgba(255, 255, 255, 0.45);
+      transition: all 0.3s ease;
+    }
+    .photo-upload-zone:hover {
+      border-color: #ec4899;
+      background: rgba(255, 255, 255, 0.75);
+    }
+    /* 載入遮罩動畫 */
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 4px solid #a855f7;
+      width: 42px;
+      height: 42px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
 </head>
-<body>
-    <div class="bg-glow-1"></div>
-    <div class="bg-glow-2"></div>
-    <div class="bg-grid"></div>
+<body class="p-4 md:p-8 flex justify-center items-center relative overflow-x-hidden">
 
-    <div class="container">
-        <header class="profile-section">
-            <div class="avatar-wrapper">
-                <img src="https://placehold.co/150x150/161b22/00f3ff?text=Vibe+Coder" alt="大頭貼" class="avatar-img" onerror="this.src='https://placehold.co/150x150/111111/ffffff?text=User'">
-            </div>
-            <span class="badge-tag"><i class="fa-solid fa-code"></i> VIBE CODING</span>
-            <h1 class="profile-name">網頁程式開發作品集</h1>
-            <p class="profile-subtitle">個人歷程與任務闖關清單</p>
-        </header>
+  <!-- 夢幻背景裝飾浮球 -->
+  <div class="fixed top-10 left-10 w-32 h-32 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 pointer-events-none"></div>
+  <div class="fixed top-20 right-10 w-36 h-36 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 pointer-events-none"></div>
+  <div class="fixed -bottom-8 left-20 w-40 h-40 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 pointer-events-none"></div>
 
-        <div class="level-progress">
-            <span class="progress-text"><i class="fa-solid fa-gamepad" style="color: var(--neon-cyan); margin-right: 6px;"></i> 探索進度：<strong>4 / 16 解鎖</strong></span>
-            <span class="progress-text"><i class="fa-solid fa-bolt" style="color: var(--neon-purple); margin-right: 6px;"></i> 狀態：冒險中</span>
+  <!-- 主卡片容器 -->
+  <div class="w-full max-w-lg glass-card rounded-3xl p-6 md:p-8 relative z-10 transition-all duration-500">
+
+    <!-- 頂部 Header & 隱藏房主彩蛋 -->
+    <div class="flex justify-between items-center mb-6">
+      <div class="flex items-center space-x-2">
+        <span class="text-2xl">✨</span>
+        <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">
+          拍照二選一
+        </h1>
+      </div>
+      <!-- 隱藏彩蛋：點擊水晶球進入管理員開票選單 -->
+      <button id="easterEggBtn" class="text-xl hover:scale-125 transition-transform p-2 rounded-full hover:bg-white/40" title="房主神秘彩蛋">
+        🔮
+      </button>
+    </div>
+
+    <!-- 視圖 1：發起投票頁面 (Create View) -->
+    <div id="createView" class="space-y-6">
+      <div>
+        <label class="block text-sm font-semibold text-purple-900 mb-2">🌸 投票主題</label>
+        <input type="text" id="pollTitle" placeholder="例如：今天午餐吃哪家？/ 哪套穿搭好看？" 
+               class="w-full px-4 py-3 rounded-2xl glass-input text-gray-700 placeholder-purple-300 text-sm">
+      </div>
+
+      <!-- A / B 圖片拍照上傳區 (1:1 裁切) -->
+      <div class="grid grid-cols-2 gap-4">
+        <!-- 照片 A -->
+        <div class="flex flex-col items-center">
+          <span class="text-xs font-bold text-purple-700 mb-1">選項 A 💖</span>
+          <div id="zoneA" onclick="document.getElementById('fileA').click()" 
+               class="photo-upload-zone w-full rounded-2xl flex flex-col justify-center items-center cursor-pointer overflow-hidden relative group">
+            <i class="fa-solid fa-camera text-2xl text-purple-400 group-hover:scale-110 transition-transform"></i>
+            <span class="text-xs text-purple-500 mt-2 font-medium">拍攝 / 上傳 A</span>
+            <img id="previewA" class="hidden absolute inset-0 w-full h-full object-cover">
+          </div>
+          <input type="file" id="fileA" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'A')">
         </div>
 
-        <main class="quest-grid">
-            <!-- 按鈕 1：已解鎖 -->
-            <a href="w1/index.html" class="quest-card unlocked">
-                <div class="badge-num">01</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 1 - 數位名片</span>
-                </div>
-                <div class="action-icon">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </a>
+        <!-- 照片 B -->
+        <div class="flex flex-col items-center">
+          <span class="text-xs font-bold text-pink-700 mb-1">選項 B 💫</span>
+          <div id="zoneB" onclick="document.getElementById('fileB').click()" 
+               class="photo-upload-zone w-full rounded-2xl flex flex-col justify-center items-center cursor-pointer overflow-hidden relative group">
+            <i class="fa-solid fa-camera text-2xl text-pink-400 group-hover:scale-110 transition-transform"></i>
+            <span class="text-xs text-pink-500 mt-2 font-medium">拍攝 / 上傳 B</span>
+            <img id="previewB" class="hidden absolute inset-0 w-full h-full object-cover">
+          </div>
+          <input type="file" id="fileB" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'B')">
+        </div>
+      </div>
 
-            <!-- 按鈕 2：已解鎖 -->
-            <a href="w2/index.html" class="quest-card unlocked">
-                <div class="badge-num">02</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 2 - 今天吃甚麼?</span>
-                </div>
-                <div class="action-icon">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </a>
+      <!-- 截止時間 -->
+      <div>
+        <label class="block text-sm font-semibold text-purple-900 mb-2">⏰ 截止時間（可選）</label>
+        <input type="datetime-local" id="pollDeadline" 
+               class="w-full px-4 py-3 rounded-2xl glass-input text-gray-700 text-sm">
+      </div>
 
-            <!-- 按鈕 3：已解鎖 (迷因產生器) -->
-            <a href="w3/index.html" class="quest-card unlocked">
-                <div class="badge-num">03</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 3 - 迷因產生器</span>
-                </div>
-                <div class="action-icon">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </a>
-
-            <!-- 按鈕 4：未解鎖 -->
-            <div class="quest-card locked">
-                <div class="badge-num">04</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 4 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <!-- 按鈕 5：未解鎖 -->
-            <div class="quest-card locked">
-                <div class="badge-num">05</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 5 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <!-- 按鈕 6：已解鎖 (拍照二選一投票) -->
-            <a href="w6/index.html" class="quest-card unlocked">
-                <div class="badge-num">06</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 6 - 拍照二選一投票</span>
-                </div>
-                <div class="action-icon">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </a>
-
-            <!-- 按鈕 7 到 16：未解鎖 -->
-            <div class="quest-card locked">
-                <div class="badge-num">07</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 7 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">08</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 8 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">09</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 9 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">10</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 10 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">11</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 11 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">12</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 12 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">13</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 13 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">14</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 14 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">15</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 15 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-
-            <div class="quest-card locked">
-                <div class="badge-num">16</div>
-                <div class="quest-info">
-                    <span class="quest-title">Week 16 - 尚未解鎖</span>
-                </div>
-                <div class="action-icon">🔒</div>
-            </div>
-        </main>
-
-        <footer>
-            <p>© Web Development Portfolio - Powered by Vibe Coding</p>
-        </footer>
+      <!-- 發布按鈕 -->
+      <button onclick="createPoll()" class="w-full py-3.5 rounded-2xl btn-dreamy text-white font-bold text-base tracking-wide">
+        🚀 發起夢幻投票
+      </button>
     </div>
+
+    <!-- 視圖 2：投票與結果頁面 (Vote & Result View) -->
+    <div id="voteView" class="hidden space-y-6">
+      <!-- 標題與倒數計時 -->
+      <div class="text-center space-y-2">
+        <h2 id="displayTitle" class="text-xl font-bold text-purple-900"></h2>
+        <div id="countdownBox" class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-600 text-xs font-semibold">
+          ⏳ 倒數計時中...
+        </div>
+      </div>
+
+      <!-- 投票對決區域 -->
+      <div class="grid grid-cols-2 gap-4">
+        <!-- 選項 A -->
+        <div class="flex flex-col items-center">
+          <div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-purple-200">
+            <img id="displayImgA" class="w-full h-full object-cover">
+            <div id="badgeA" class="hidden absolute top-2 left-2 bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">
+              👑 獲勝 / 領先
+            </div>
+          </div>
+          <!-- 投票按鈕 A -->
+          <button id="btnVoteA" onclick="castVote('A')" 
+                  class="w-full mt-3 py-2.5 rounded-xl bg-gradient-to-r from-purple-400 to-indigo-400 text-white font-bold text-sm shadow hover:opacity-90 transition">
+            投給 A 💖
+          </button>
+          <!-- 票數計量條 -->
+          <div class="w-full mt-2 bg-white/50 rounded-full h-3 overflow-hidden border border-purple-100 flex">
+            <div id="barA" class="bg-purple-500 h-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="countA" class="text-xs font-bold text-purple-700 mt-1">0 票 (0%)</span>
+        </div>
+
+        <!-- 選項 B -->
+        <div class="flex flex-col items-center">
+          <div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-pink-200">
+            <img id="displayImgB" class="w-full h-full object-cover">
+            <div id="badgeB" class="hidden absolute top-2 right-2 bg-pink-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow">
+              👑 獲勝 / 領先
+            </div>
+          </div>
+          <!-- 投票按鈕 B -->
+          <button id="btnVoteB" onclick="castVote('B')" 
+                  class="w-full mt-3 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 to-rose-400 text-white font-bold text-sm shadow hover:opacity-90 transition">
+            投給 B 💫
+          </button>
+          <!-- 票數計量條 -->
+          <div class="w-full mt-2 bg-white/50 rounded-full h-3 overflow-hidden border border-pink-100 flex">
+            <div id="barB" class="bg-pink-500 h-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="countB" class="text-xs font-bold text-pink-700 mt-1">0 票 (0%)</span>
+        </div>
+      </div>
+
+      <!-- 分享與建立新投票區域 -->
+      <div class="pt-4 border-t border-white/40 flex flex-col items-center space-y-3">
+        <button onclick="copyShareLink()" class="px-5 py-2.5 rounded-2xl bg-white/80 hover:bg-white text-purple-800 font-semibold text-xs border border-purple-200 shadow-sm flex items-center space-x-2 transition">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span>複製專屬分享連結</span>
+        </button>
+        <button onclick="location.href = location.pathname" class="text-xs text-purple-600 underline hover:text-purple-800">
+          ➕ 我也要發起新投票
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading 載入中遮罩 -->
+    <div id="loadingOverlay" class="hidden absolute inset-0 glass-card rounded-3xl flex flex-col justify-center items-center z-30">
+      <div class="spinner mb-4"></div>
+      <p id="loadingText" class="text-purple-900 font-bold text-sm animate-pulse">魔法連線中...</p>
+    </div>
+
+  </div>
+
+  <!-- 前端 JavaScript 邏輯 -->
+  <script>
+    // 指定之 Google Apps Script Web App API 網址
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxC1zE0WkZ9diQhP83gpKBV1irhv0LPnALTTWNQszvoWGUSlUT_LmS-vlgDAZtQCra-RA/exec";
+
+    let currentPollId = null;
+    let base64ImageA = "";
+    let base64ImageB = "";
+    let pollTimer = null;
+    let currentPollData = null;
+
+    // 頁面初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const pollId = urlParams.get('poll');
+
+      if (pollId) {
+        currentPollId = pollId;
+        switchToVoteView();
+        fetchPollData();
+        // 自動定期刷新票數 (每 5 秒)
+        setInterval(fetchPollData, 5000);
+      }
+    });
+
+    // 1. Canvas 圖片壓縮與裁切 1:1 正方形 (800x800)
+    function handleImageUpload(event, option) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const targetSize = 800; // 固定尺寸 800px
+          canvas.width = targetSize;
+          canvas.height = targetSize;
+
+          // 計算 1:1 正方形居中裁切區域 (Center Crop)
+          let sourceX = 0, sourceY = 0, sourceSize = 0;
+          if (img.width > img.height) {
+            sourceSize = img.height;
+            sourceX = (img.width - img.height) / 2;
+          } else {
+            sourceSize = img.width;
+            sourceY = (img.height - img.width) / 2;
+          }
+
+          ctx.drawImage(img, sourceX, sourceY, sourceSize, sourceSize, 0, 0, targetSize, targetSize);
+          
+          const resizedBase64 = canvas.toDataURL('image/jpeg', 0.85);
+
+          if (option === 'A') {
+            base64ImageA = resizedBase64;
+            const previewA = document.getElementById('previewA');
+            previewA.src = resizedBase64;
+            previewA.classList.remove('hidden');
+          } else {
+            base64ImageB = resizedBase64;
+            const previewB = document.getElementById('previewB');
+            previewB.src = resizedBase64;
+            previewB.classList.remove('hidden');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 2. 建立新投票 (POST)
+    async function createPoll() {
+      const title = document.getElementById('pollTitle').value.trim();
+      const deadline = document.getElementById('pollDeadline').value;
+
+      if (!title) return alert("請輸入投票主題喔！✨");
+      if (!base64ImageA || !base64ImageB) return alert("請拍攝或上傳兩張照片 (A 與 B) 喔！📸");
+
+      showLoading("正在將照片傳送至雲端圖床...");
+
+      const pollId = "P" + Date.now();
+      const payload = {
+        action: "create",
+        pollId: pollId,
+        title: title,
+        imgA: base64ImageA,
+        imgB: base64ImageB,
+        deadline: deadline ? new Date(deadline).toISOString() : ""
+      };
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          // 轉向至帶有 pollId 參數的專屬網址[cite: 1, 3]
+          const shareUrl = window.location.origin + window.location.pathname + "?poll=" + pollId;
+          window.location.href = shareUrl;
+        } else {
+          alert("建立失敗：" + (result.error || "未知錯誤"));
+          hideLoading();
+        }
+      } catch (err) {
+        console.error(err);
+        alert("網路請求失敗，請稍後再試！");
+        hideLoading();
+      }
+    }
+
+    // 3. 讀取投票資料 (GET)[cite: 1, 3]
+    async function fetchPollData() {
+      if (!currentPollId) return;
+
+      try {
+        const res = await fetch(`${GAS_API_URL}?poll=${currentPollId}`);
+        const data = await res.json();
+
+        if (data.error) {
+          alert(data.error);
+          return;
+        }
+
+        currentPollData = data;
+        updateUI(data);
+      } catch (err) {
+        console.error("載入投票資料失敗:", err);
+      }
+    }
+
+    // 4. 更新前端畫面與票數[cite: 1, 3]
+    function updateUI(data) {
+      document.getElementById('displayTitle').innerText = data.title;
+      document.getElementById('displayImgA').src = data.imgA;
+      document.getElementById('displayImgB').src = data.imgB;
+
+      const total = data.votesA + data.votesB;
+      const pctA = total === 0 ? 0 : Math.round((data.votesA / total) * 100);
+      const pctB = total === 0 ? 0 : Math.round((data.votesB / total) * 100);
+
+      document.getElementById('barA').style.width = pctA + "%";
+      document.getElementById('barB').style.width = pctB + "%";
+      document.getElementById('countA').innerText = `${data.votesA} 票 (${pctA}%)`;
+      document.getElementById('countB').innerText = `${data.votesB} 票 (${pctB}%)`;
+
+      // 判斷是否截止或已開票[cite: 1, 3]
+      const now = new Date();
+      const isExpired = data.deadline && (now >= new Date(data.deadline));
+      const isRevealed = data.status === "revealed" || isExpired;
+
+      if (isRevealed) {
+        // 停用按鈕[cite: 1, 3]
+        document.getElementById('btnVoteA').disabled = true;
+        document.getElementById('btnVoteB').disabled = true;
+        document.getElementById('btnVoteA').classList.add('opacity-50', 'cursor-not-allowed');
+        document.getElementById('btnVoteB').classList.add('opacity-50', 'cursor-not-allowed');
+
+        document.getElementById('countdownBox').innerHTML = "🔒 投票已截止 / 已開票";
+        document.getElementById('countdownBox').className = "inline-block px-3 py-1 rounded-full bg-gray-200 text-gray-700 text-xs font-semibold";
+
+        // 標示勝者
+        if (data.votesA > data.votesB) {
+          document.getElementById('badgeA').classList.remove('hidden');
+        } else if (data.votesB > data.votesA) {
+          document.getElementById('badgeB').classList.remove('hidden');
+        }
+      } else {
+        if (data.deadline) {
+          startCountdown(data.deadline);
+        } else {
+          document.getElementById('countdownBox').innerText = "✨ 熱烈投票中";
+        }
+      }
+    }
+
+    // 5. 進行投票 (POST)[cite: 1, 3]
+    async function castVote(choice) {
+      if (!currentPollId) return;
+
+      showLoading("正在投下神聖的一票...");
+
+      const payload = {
+        action: "vote",
+        pollId: currentPollId,
+        choice: choice
+      };
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          await fetchPollData();
+        } else {
+          alert(result.error || "投票失敗！");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("網路出錯，請稍後重試");
+      } finally {
+        hideLoading();
+      }
+    }
+
+    // 6. 倒數計時器
+    function startCountdown(deadlineStr) {
+      if (pollTimer) clearInterval(pollTimer);
+
+      const updateTimer = () => {
+        const now = new Date().getTime();
+        const end = new Date(deadlineStr).getTime();
+        const diff = end - now;
+
+        if (diff <= 0) {
+          clearInterval(pollTimer);
+          fetchPollData();
+          return;
+        }
+
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('countdownBox').innerText = `⏱️ 剩餘時間：${hours}時 ${minutes}分 ${seconds}秒`;
+      };
+
+      updateTimer();
+      pollTimer = setInterval(updateTimer, 1000);
+    }
+
+    // 7. 隱藏彩蛋：房主提前開票 (action: "reveal")[cite: 1, 3]
+    document.getElementById('easterEggBtn').addEventListener('click', async () => {
+      if (!currentPollId) {
+        alert("🔮 水晶球提示：請在投票頁面使用此彩蛋喔！");
+        return;
+      }
+
+      const confirmAction = confirm("🔮 房主神秘彩蛋：確定要提前結束並公布開票結果嗎？");
+      if (!confirmAction) return;
+
+      showLoading("解鎖管理員權限中...");
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: "reveal",
+            pollId: currentPollId
+          })
+        });
+        const result = await res.json();
+        if (result.success) {
+          alert("✨ 提前開票成功！");
+          fetchPollData();
+        }
+      } catch (err) {
+        alert("操作失敗，請重新嘗試");
+      } finally {
+        hideLoading();
+      }
+    });
+
+    // 8. 複製分享網址
+    function copyShareLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        alert("✨ 專屬投票網址已複製！傳給朋友幫忙二選一吧～");
+      }).catch(() => {
+        alert("複製失敗，請手動複製網址：" + url);
+      });
+    }
+
+    // 工具函式
+    function switchToVoteView() {
+      document.getElementById('createView').classList.add('hidden');
+      document.getElementById('voteView').classList.remove('hidden');
+    }
+    function showLoading(msg) {
+      document.getElementById('loadingText').innerText = msg || "載入中...";
+      document.getElementById('loadingOverlay').classList.remove('hidden');
+    }
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+  </script>
 </body>
 </html>
